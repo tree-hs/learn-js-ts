@@ -1,0 +1,31 @@
+import { describe, expect, it } from "vitest";
+import { getOrderTotals } from "./orders.js";
+
+// expect(실제값) 뒤에 붙이는 비교 방법
+// .toBe(2)          숫자나 글자가 정확히 같다
+// .toEqual([...])   배열이나 객체의 내용물이 같다
+// .toHaveLength(3)  배열의 길이가 3이다
+//
+// if (result !== 기대값) 으로 직접 비교하지 않고 expect를 쓰는 이유
+// 1. 배열과 객체는 == 로 비교가 안 된다. [1, 2] == [1, 2] 는 false다.
+//    내용이 같아도 따로 만든 배열은 서로 다른 물건으로 취급되기 때문이다.
+//    toEqual은 안의 내용물을 하나씩 비교해 준다.
+// 2. 실패하면 "기대한 값"과 "실제 값"을 나란히 보여 줘서 원인을 찾기 쉽다.
+// 3. 값이 다르면 오류를 던져서 vitest가 그 테스트를 실패로 집계한다.
+//    삼항 연산자(a ? 1 : 2)는 값을 고를 뿐 테스트를 실패시키지 못한다.
+//
+// 테스트 한 개는 준비(입력 만들기) → 실행(함수 호출) → 확인(expect) 순서로 쓴다.
+
+describe("getOrderTotals", () => {
+  it("주문마다 id와 합계를 돌려준다", () => {
+    const orders = [
+      { id: 1, price: 1000, quantity: 2 },
+      { id: 2, price: 2000, quantity: 3 },
+    ];
+    const result = getOrderTotals(orders);
+    expect(result).toEqual([
+      { id: 1, total: 2000 },
+      { id: 2, total: 6000 },
+    ]);
+  });
+});
