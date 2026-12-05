@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getOrderTotals } from "./orders.js";
+import { getOrderTotals, filterByStatus } from "./orders.js";
 
 // expect(실제값) 뒤에 붙이는 비교 방법
 // .toBe(2)          숫자나 글자가 정확히 같다
@@ -26,6 +26,21 @@ describe("getOrderTotals", () => {
     expect(result).toEqual([
       { id: 1, total: 2000 },
       { id: 2, total: 6000 },
+    ]);
+  });
+});
+
+describe("filterByStatus", () => {
+  it("고른 상태의 주문만 돌려준다", () => {
+    const orders = [
+      { id: 1, status: "paid" },
+      { id: 2, status: "paid" },
+      { id: 3, status: "cancelled" },
+    ];
+    const result = filterByStatus(orders, "paid");
+    expect(result).toEqual([
+      { id: 1, status: "paid" },
+      { id: 2, status: "paid" },
     ]);
   });
 });
