@@ -5,8 +5,10 @@ import {
   getOrderTotals,
   filterByStatus,
   getTotalAmount,
+  countByStatus,
 } from "./week01/orders.js";
 
 //console.log(getOrderTotals(orders));
 //console.log(filterByStatus(orders, "paid").length);
-console.log(getTotalAmount(orders));
+//console.log(getTotalAmount(orders));
+console.log(countByStatus(orders));

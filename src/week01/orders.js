@@ -13,3 +13,10 @@ export const getTotalAmount = (orders) => {
     return acc + order.price * order.quantity;
   }, 0);
 };
+
+export const countByStatus = (orders) => {
+  return orders.reduce((acc, order) => {
+    acc[order.status] = (acc[order.status] || 0) + 1;
+    return acc;
+  }, {});
+};
