@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getOrderTotals, filterByStatus } from "./orders.js";
+import { getOrderTotals, filterByStatus, getTotalAmount } from "./orders.js";
 
 // expect(실제값) 뒤에 붙이는 비교 방법
 // .toBe(2)          숫자나 글자가 정확히 같다
@@ -42,5 +42,17 @@ describe("filterByStatus", () => {
       { id: 1, status: "paid" },
       { id: 2, status: "paid" },
     ]);
+  });
+});
+
+describe("getTotalAmount", () => {
+  it("모든 주문의 합계", () => {
+    const orders = [
+      { id: 1, price: 11111, quantity: 3 },
+      { id: 2, price: 100000, quantity: 1 },
+      { id: 3, price: 900, quantity: 200 },
+    ];
+    const result = getTotalAmount(orders);
+    expect(result).toBe(11111 * 3 + 100000 * 1 + 900 * 200);
   });
 });
