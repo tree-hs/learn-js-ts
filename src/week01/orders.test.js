@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { getOrderTotals, filterByStatus, getTotalAmount } from "./orders.js";
+import {
+  getOrderTotals,
+  filterByStatus,
+  getTotalAmount,
+  countByStatus,
+} from "./orders.js";
 
 // expect(실제값) 뒤에 붙이는 비교 방법
 // .toBe(2)          숫자나 글자가 정확히 같다
@@ -54,5 +59,23 @@ describe("getTotalAmount", () => {
     ];
     const result = getTotalAmount(orders);
     expect(result).toBe(11111 * 3 + 100000 * 1 + 900 * 200);
+  });
+});
+
+describe("countByStatus", () => {
+  it("상태별 주문 개수", () => {
+    const orders = [
+      { id: 1, status: "paid" },
+      { id: 2, status: "paid" },
+      { id: 3, status: "cancelled" },
+      { id: 4, status: "pending" },
+      { id: 5, status: "paid" },
+    ];
+    const result = countByStatus(orders);
+    expect(result).toEqual({
+      paid: 3,
+      cancelled: 1,
+      pending: 1,
+    });
   });
 });
