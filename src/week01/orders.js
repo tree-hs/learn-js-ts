@@ -20,3 +20,10 @@ export const countByStatus = (orders) => {
     return acc;
   }, {});
 };
+export const groupByCategory = (orders) => {
+  return orders.reduce((acc, order) => {
+    acc[order.category] = acc[order.category] || [];
+    acc[order.category].push(order);
+    return acc;
+  }, {});
+};

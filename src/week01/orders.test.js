@@ -4,6 +4,7 @@ import {
   filterByStatus,
   getTotalAmount,
   countByStatus,
+  groupByCategory,
 } from "./orders.js";
 
 // expect(실제값) 뒤에 붙이는 비교 방법
@@ -76,6 +77,28 @@ describe("countByStatus", () => {
       paid: 3,
       cancelled: 1,
       pending: 1,
+    });
+  });
+});
+
+describe("groupByCategory", () => {
+  it("주문을 카테고리별로 묶어서 돌려준다", () => {
+    const orders = [
+      { id: 1, category: "code" },
+      { id: 2, category: "food" },
+      { id: 3, category: "building" },
+      { id: 4, category: "clean" },
+      { id: 5, category: "food" },
+    ];
+    const result = groupByCategory(orders);
+    expect(result).toEqual({
+      code: [{ id: 1, category: "code" }],
+      food: [
+        { id: 2, category: "food" },
+        { id: 5, category: "food" },
+      ],
+      building: [{ id: 3, category: "building" }],
+      clean: [{ id: 4, category: "clean" }],
     });
   });
 });
