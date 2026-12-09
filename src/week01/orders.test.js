@@ -59,7 +59,7 @@ describe("getTotalAmount", () => {
       { id: 3, price: 900, quantity: 200 },
     ];
     const result = getTotalAmount(orders);
-    expect(result).toBe(11111 * 3 + 100000 * 1 + 900 * 200);
+    expect(result).toBe(313333);
   });
 });
 
