@@ -34,3 +34,9 @@ export const getTotalByCustomer = (orders) => {
     return acc;
   }, {});
 };
+
+export const sortByAmountDesc = (orders) => {
+  return [...orders].sort(
+    (a, b) => b.price * b.quantity - a.price * a.quantity,
+  );
+};

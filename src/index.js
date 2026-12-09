@@ -8,15 +8,19 @@ import {
   countByStatus,
   groupByCategory,
   getTotalByCustomer,
+  sortByAmountDesc,
 } from "./week01/orders.js";
 
-//console.log(getOrderTotals(orders));
-//console.log(filterByStatus(orders, "paid").length);
-//console.log(getTotalAmount(orders));
-//console.log(countByStatus(orders));
 /*
+console.log(getOrderTotals(orders));
+console.log(filterByStatus(orders, "paid").length);
+console.log(getTotalAmount(orders));
+console.log(countByStatus(orders));
 const groups = groupByCategory(orders);
 console.log(groups.code.map((order) => order.id));
 console.log(groups.food.map((order) => order.id));
-*/
 console.log(getTotalByCustomer(orders));
+console.log(sortByAmountDesc(orders));
+*/
+
+console.log(sortByAmountDesc(orders).map((order) => order.id));
