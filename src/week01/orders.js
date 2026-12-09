@@ -35,8 +35,16 @@ export const getTotalByCustomer = (orders) => {
   }, {});
 };
 
+//금액 내림차순
 export const sortByAmountDesc = (orders) => {
   return [...orders].sort(
     (a, b) => b.price * b.quantity - a.price * a.quantity,
+  );
+};
+
+//오래된 순
+export const sortByDateAsc = (orders) => {
+  return [...orders].sort(
+    (a, b) => new Date(a.orderedAt) - new Date(b.orderedAt),
   );
 };

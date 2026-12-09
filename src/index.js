@@ -9,6 +9,7 @@ import {
   groupByCategory,
   getTotalByCustomer,
   sortByAmountDesc,
+  sortByDateAsc,
 } from "./week01/orders.js";
 
 /*
@@ -21,6 +22,8 @@ console.log(groups.code.map((order) => order.id));
 console.log(groups.food.map((order) => order.id));
 console.log(getTotalByCustomer(orders));
 console.log(sortByAmountDesc(orders));
-*/
-
 console.log(sortByAmountDesc(orders).map((order) => order.id));
+*/
+console.log(
+  sortByDateAsc(orders).map((order) => order.id + " = " + order.orderedAt),
+);
