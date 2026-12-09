@@ -7,12 +7,16 @@ import {
   getTotalAmount,
   countByStatus,
   groupByCategory,
+  getTotalByCustomer,
 } from "./week01/orders.js";
 
 //console.log(getOrderTotals(orders));
 //console.log(filterByStatus(orders, "paid").length);
 //console.log(getTotalAmount(orders));
 //console.log(countByStatus(orders));
+/*
 const groups = groupByCategory(orders);
 console.log(groups.code.map((order) => order.id));
 console.log(groups.food.map((order) => order.id));
+*/
+console.log(getTotalByCustomer(orders));

@@ -22,8 +22,15 @@ export const countByStatus = (orders) => {
 };
 export const groupByCategory = (orders) => {
   return orders.reduce((acc, order) => {
-    acc[order.category] = acc[order.category] || [];
+    acc[order.category] = acc[order.category] || []; // text
     acc[order.category].push(order);
+    return acc;
+  }, {});
+};
+export const getTotalByCustomer = (orders) => {
+  return orders.reduce((acc, order) => {
+    acc[order.customer] = acc[order.customer] || 0; // int
+    acc[order.customer] += order.price * order.quantity;
     return acc;
   }, {});
 };
