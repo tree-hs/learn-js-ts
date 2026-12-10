@@ -59,3 +59,14 @@ export const getTopCustomers = (orders, n) => {
     .sort((a, b) => b.total - a.total)
     .slice(0, n);
 };
+
+//금액 이상인 주문만 돌려준다
+export const filterByMinAmount = (orders, minAmount) => {
+  return orders.filter((order) => order.price * order.quantity >= minAmount);
+};
+
+export const createMinAmountFilter = (minAmount) => {
+  return (orders) => {
+    return orders.filter((order) => order.price * order.quantity >= minAmount);
+  };
+};
