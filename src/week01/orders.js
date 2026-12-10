@@ -48,3 +48,14 @@ export const sortByDateAsc = (orders) => {
     (a, b) => new Date(a.orderedAt) - new Date(b.orderedAt),
   );
 };
+
+//우수 고객 Top 3
+export const getTopCustomers = (orders, n) => {
+  const totals = getTotalByCustomer(orders);
+  return Object.entries(totals)
+    .map((entry) => {
+      return { customer: entry[0], total: entry[1] };
+    })
+    .sort((a, b) => b.total - a.total)
+    .slice(0, n);
+};
