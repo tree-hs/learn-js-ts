@@ -11,7 +11,6 @@ import {
   sortByAmountDesc,
   sortByDateAsc,
   getTopCustomers,
-  filterByMinAmount,
   createMinAmountFilter,
 } from "./week01/orders.js";
 
@@ -31,6 +30,5 @@ console.log(
 );
 */
 //console.log(getTopCustomers(orders, 3));
-//console.log(filterByMinAmount(orders, 100000).map((order) => order.id));
 const over100k = createMinAmountFilter(100000);
 console.log(over100k(orders).map((order) => order.id));

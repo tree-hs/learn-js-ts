@@ -29,7 +29,7 @@ export const groupByCategory = (orders) => {
 };
 export const getTotalByCustomer = (orders) => {
   return orders.reduce((acc, order) => {
-    acc[order.customer] = acc[order.customer] || 0; // int
+    acc[order.customer] = acc[order.customer] || 0; // number
     acc[order.customer] += order.price * order.quantity;
     return acc;
   }, {});
@@ -61,10 +61,6 @@ export const getTopCustomers = (orders, n) => {
 };
 
 //금액 이상인 주문만 돌려준다
-export const filterByMinAmount = (orders, minAmount) => {
-  return orders.filter((order) => order.price * order.quantity >= minAmount);
-};
-
 export const createMinAmountFilter = (minAmount) => {
   return (orders) => {
     return orders.filter((order) => order.price * order.quantity >= minAmount);
