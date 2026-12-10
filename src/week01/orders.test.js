@@ -5,6 +5,7 @@ import {
   getTotalAmount,
   countByStatus,
   groupByCategory,
+  getTotalByCustomer,
 } from "./orders.js";
 
 // expect(실제값) 뒤에 붙이는 비교 방법
@@ -59,7 +60,7 @@ describe("getTotalAmount", () => {
       { id: 3, price: 900, quantity: 200 },
     ];
     const result = getTotalAmount(orders);
-    expect(result).toBe(11111 * 3 + 100000 * 1 + 900 * 200);
+    expect(result).toBe(313333);
   });
 });
 
@@ -99,6 +100,21 @@ describe("groupByCategory", () => {
       ],
       building: [{ id: 3, category: "building" }],
       clean: [{ id: 4, category: "clean" }],
+    });
+  });
+});
+
+describe("getTotalByCustomer", () => {
+  it("고른 고객의 주문 합계", () => {
+    const orders = [
+      { id: 1, customer: "kim", price: 1000, quantity: 2 },
+      { id: 2, customer: "lee", price: 2000, quantity: 3 },
+      { id: 3, customer: "kim", price: 500, quantity: 4 },
+    ];
+    const result = getTotalByCustomer(orders);
+    expect(result).toEqual({
+      kim: 4000,
+      lee: 6000,
     });
   });
 });

@@ -7,12 +7,28 @@ import {
   getTotalAmount,
   countByStatus,
   groupByCategory,
+  getTotalByCustomer,
+  sortByAmountDesc,
+  sortByDateAsc,
+  getTopCustomers,
+  createMinAmountFilter,
 } from "./week01/orders.js";
 
-//console.log(getOrderTotals(orders));
-//console.log(filterByStatus(orders, "paid").length);
-//console.log(getTotalAmount(orders));
-//console.log(countByStatus(orders));
+/*
+console.log(getOrderTotals(orders));
+console.log(filterByStatus(orders, "paid").length);
+console.log(getTotalAmount(orders));
+console.log(countByStatus(orders));
 const groups = groupByCategory(orders);
 console.log(groups.code.map((order) => order.id));
 console.log(groups.food.map((order) => order.id));
+console.log(getTotalByCustomer(orders));
+console.log(sortByAmountDesc(orders));
+console.log(sortByAmountDesc(orders).map((order) => order.id));
+console.log(
+  sortByDateAsc(orders).map((order) => order.id + " = " + order.orderedAt),
+);
+*/
+//console.log(getTopCustomers(orders, 3));
+const over100k = createMinAmountFilter(100000);
+console.log(over100k(orders).map((order) => order.id));
